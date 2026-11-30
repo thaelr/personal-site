@@ -17,8 +17,6 @@ import type {
   InlinePart,
 } from "../content/types"
 
-type ParagraphTone = "default" | "primary" | "mono"
-
 export function EcommerceNarrative({
   chapter,
   intro,
@@ -74,22 +72,13 @@ function WhiteCallout({ text }: { text: ReactNode }) {
 
 function ProseBlock({
   paragraphs,
-  tone = "default",
   className = "",
 }: {
   paragraphs: string[]
-  tone?: ParagraphTone
   className?: string
 }) {
-  const toneClassName =
-    tone === "primary"
-      ? "about-prose--primary"
-      : tone === "mono"
-        ? "about-prose--mono"
-        : ""
-
   return (
-    <div className={`about-prose ${toneClassName} ${className}`.trim()}>
+    <div className={`about-prose ${className}`.trim()}>
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -406,14 +395,14 @@ function AboutEcommerceCopy({ copy }: { copy: string }) {
 
   return (
     <>
-      <ProseBlock paragraphs={before.trim().split(/\n\s*\n/)} tone="primary" />
+      <ProseBlock paragraphs={before.trim().split(/\n\s*\n/)} />
       <WhiteCallout text={<>
         {statement.slice(0, -1)}<span ref={period}>{statement.slice(-1)}</span>
         <span ref={line} className="about-ecommerce-punchline">
           <span ref={text}><span aria-hidden="true">{"    "}</span>{punchline}</span>
         </span>
       </>} />
-      <ProseBlock paragraphs={after.trim().split(/\n\s*\n/)} tone="primary" className="about-prose--after-callout" />
+      <ProseBlock paragraphs={after.trim().split(/\n\s*\n/)} className="about-prose--after-callout" />
       <div className="about-career-ending">
         <AuthorComment paragraphs={comment.trim().split(/\n\s*\n/)} withGuideLine />
       </div>
@@ -425,9 +414,9 @@ function AboutAiCopy({ copy }: { copy: string }) {
   const [before, callout, after, comment] = copy.split(/<!-- (?:callout|prose|comment) -->/)
   return (
     <>
-      <ProseBlock paragraphs={before.trim().split(/\n\s*\n/)} tone="primary" />
+      <ProseBlock paragraphs={before.trim().split(/\n\s*\n/)} />
       <WhiteCallout text={callout.trim()} />
-      <ProseBlock paragraphs={after.trim().split(/\n\s*\n/)} tone="primary" className="about-prose--after-callout" />
+      <ProseBlock paragraphs={after.trim().split(/\n\s*\n/)} className="about-prose--after-callout" />
       <div className="about-career-ending">
         <AuthorComment paragraphs={[comment.trim()]} withGuideLine />
       </div>
@@ -574,7 +563,6 @@ function CareerChapter({
             {chapter.id === "procurement" ? (
               <>
                 <ProseBlock
-                  tone="primary"
                   className="about-prose--procurement-intro"
                   paragraphs={[
                     `${chapter.intro?.[0] ?? ""} ${chapter.intro?.[1] ?? ""}`.trim(),

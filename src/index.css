@@ -2158,6 +2158,41 @@ body {
   margin-top: calc(100% * 3.7 / 190);
 }
 
+.work-midnight-live {
+  margin-top: 16px;
+  color: var(--site-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.work-midnight-live__label {
+  color: var(--site-text-muted);
+  font-size: 11px;
+}
+
+.work-midnight-live__links {
+  display: flex;
+  gap: 16px;
+}
+
+.work-midnight-live__links a:is(:hover, :focus-visible) {
+  color: var(--site-text-primary);
+}
+
+@media (min-width: 1024px) {
+  .work-document--midnight > .work-document__header {
+    position: relative;
+  }
+
+  .work-midnight-live {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin-top: 0;
+    text-align: right;
+  }
+}
+
 .work-midnight-results {
   display: flex;
   flex-wrap: wrap;

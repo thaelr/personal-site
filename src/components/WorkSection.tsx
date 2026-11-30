@@ -651,6 +651,19 @@ function CaseDocument({ view }: { view: Exclude<WorkView, { kind: "overview" } |
             </span>
           ) : title}
         </h1>
+        {isMidnight && (
+          <div className="work-midnight-live work-mono">
+            <div className="work-midnight-live__label">LIVE PRODUCT</div>
+            <div className="work-midnight-live__links">
+              <a href="https://midnightpersona.app/" target="_blank" rel="noopener noreferrer">
+                WEB <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://t.me/midnight_persona_bot" target="_blank" rel="noopener noreferrer">
+                TELEGRAM <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        )}
         {subtitle ? <p className="work-document__subtitle">{subtitle}</p> : null}
         {isEcommerce && (
           <div className="work-ecommerce-brand">
